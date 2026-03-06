@@ -1,2 +1,3 @@
 # LaTeX-shortcut-tool
-Small client that uses an LLM to send over an equation and recieves a formated LaTeX string back.
+
+Small tool that allows you to hit ALT + L to turn equations in your clipboard into images.

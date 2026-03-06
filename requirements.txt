@@ -1,0 +1,6 @@
+python-dotenv
+keyboard
+pyperclip
+pyautogui
+pillow
+pywin32
