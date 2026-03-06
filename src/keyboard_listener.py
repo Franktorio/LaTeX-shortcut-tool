@@ -6,13 +6,7 @@ from src.latex import get_latex_render
 from src.clipboard import send_to_clipboard, get_clipboard, set_clipboard
 
 def on_alt_l():
-    """Handler for the Alt+L hotkey. Prompts the user for a query, sends it to the Groq API, and prints the response."""
-    # Copy clipboard content to the query variable
-    
-    time.sleep(0.2)
-    pyautogui.hotkey('ctrl', 'c')
-    time.sleep(0.1)
-    
+    """Handler for the Alt+L hotkey. Reads clipboard content and converts it to LaTeX."""
     query = get_clipboard()
     
     if not query:
