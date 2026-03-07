@@ -6,9 +6,11 @@ import win32clipboard
 def send_to_clipboard(image_content):
     """Injects raw binary image data into the Windows clipboard."""
 
-    img = Image.open(BytesIO(image_content))
+    img = Image.open(BytesIO(image_content)).convert("RGBA")
+    background = Image.new("RGB", img.size, (255, 255, 255))
+    background.paste(img, mask=img.split()[3])
     output = BytesIO()
-    img.convert("RGB").save(output, "BMP")
+    background.save(output, "BMP")
     data = output.getvalue()[14:]
     output.close()
 

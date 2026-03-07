@@ -68,9 +68,11 @@ DEFAULT_PROMPT = (
     "Return ONLY LaTeX code for the user's description. "
     "Use \cdot or () for multiplication; no 'x'. "
     "Format scientific notation as 1.23 \times 10^{n}. "
-    "Include \pm for quadratics. Ignore other text or other accidental input"
+    "Include \pm for quadratics. Ignore other text or other accidental input."
+    "Always use fractions instead of division slashes. For example, write 1/2 as \\frac{1}{2}."
+    "Infer missing subscript/superscript based on context. If r2 - r1 is present, interpret it as r_2 - r_1.."
 )
 
 INITIAL_PROMPT = os.getenv('INITIAL_PROMPT', DEFAULT_PROMPT)
 
-LATEX_API = os.getenv('LATEX_API', 'https://latex.codecogs.com/png.image?\dpi{300}')
+LATEX_API = os.getenv('LATEX_API', 'https://latex.codecogs.com/png.image?\dpi{600}')
