@@ -64,13 +64,13 @@ def _get_env_bool(key: str, default: Optional[bool | str] = None) -> bool:
 LLM_API_BASE_URL = os.getenv('LLM_API_BASE_URL', 'https://api.groq.com/openai/v1/chat/completions')
 LLM_API_KEY = os.getenv('LLM_API_KEY', '')
 
-INITIAL_PROMPT = os.getenv('INITIAL_PROMPT', 
-                           'You are a tool that returns LaTeX code snippets based on user descriptions. '
-                           'Only return the LaTeX code without any explanations. Use fractions and square roots where appropriate. '
-                           'For example, if the user says "the square root of x plus 1", you should return "\\sqrt{x + 1}". '
-                           'If the user says "the fraction of a over b", you should return "\\frac{a}{b}". '
-                           'Always return valid LaTeX code that can be rendered by standard LaTeX compilers.'
-                           'The returned code will be sent to a LaTeX rendering API, so it should be properly formatted and escaped as needed.'
-                           )
+DEFAULT_PROMPT = (
+    "Return ONLY LaTeX code for the user's description. "
+    "Use \cdot or () for multiplication; no 'x'. "
+    "Format scientific notation as 1.23 \times 10^{n}. "
+    "Include \pm for quadratics. Ignore other text or other accidental input"
+)
+
+INITIAL_PROMPT = os.getenv('INITIAL_PROMPT', DEFAULT_PROMPT)
 
 LATEX_API = os.getenv('LATEX_API', 'https://latex.codecogs.com/png.image?\dpi{300}')
